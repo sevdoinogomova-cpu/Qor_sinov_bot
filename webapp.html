@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Qorbobo o’yini</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg1:#0f3d2e;--bg2:#051a14;--card:#fff8ec;--ink:#2b1a14;--red:#d7263d;--gold:#ffc83d}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0,var(--bg1),var(--bg2));font-family:"Trebuchet MS",system-ui,sans-serif;color:#fff;display:flex;justify-content:center;overflow-x:hidden}
+.sn{position:fixed;top:-5vh;opacity:.7;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(40px)}}
+main{width:100%;max-width:480px;padding:20px 18px 40px;position:relative;z-index:2;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1{font-size:30px;line-height:1.12;text-align:center;margin:12px 0 8px}
+.big{font-size:74px;text-align:center}
+.sub{text-align:center;font-size:17px;margin-bottom:14px;line-height:1.45}
+.rule{background:rgba(255,200,61,.18);border:2px dashed var(--gold);border-radius:16px;padding:12px;text-align:center;margin-bottom:14px;font-size:16px;line-height:1.45}
+input,textarea{width:100%;padding:13px;border-radius:14px;border:3px solid var(--gold);font:inherit;font-size:17px;text-align:center;background:var(--card);color:var(--ink);margin-bottom:9px}
+textarea{min-height:80px;resize:vertical;text-align:left}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;font:inherit;font-weight:800;font-size:18px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 5px 0 #8f1424;margin-top:10px}
+.btn.alt{background:var(--gold);color:#3a2200;box-shadow:0 5px 0 #b88a10}
+.btn.sm{padding:10px;font-size:15px}
+.btn:active{transform:translateY(3px)}
+.link{background:none;border:0;color:#fff;opacity:.75;text-decoration:underline;font:inherit;display:block;margin:16px auto 0;cursor:pointer}
+.hide{display:none!important}
+#top{display:flex;justify-content:space-between;font-size:14px;opacity:.9;margin-bottom:6px}
+#tb{height:14px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden;margin:4px 0 18px}
+#tf{height:100%;width:100%;background:#34c759;border-radius:9px}
+#q{font-size:23px;font-weight:800;text-align:center;line-height:1.3;margin:6px 0 20px;min-height:90px}
+.opt{display:block;width:100%;padding:15px 16px;margin-bottom:10px;border:0;border-radius:15px;background:var(--card);color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.opt.ok{background:#34c759;color:#fff}.opt.no{background:#ff5a5f;color:#fff}
+#fb{background:var(--card);color:var(--ink);border-radius:16px;padding:13px 15px;margin-top:6px;font-size:16px;line-height:1.5;border-left:7px solid var(--gold)}
+#card{background:var(--card);color:var(--ink);border-radius:24px;padding:22px 18px;text-align:center;border:4px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#card .e{font-size:66px}#card .t{font-size:25px;font-weight:900;color:var(--red)}#card .p{font-size:52px;font-weight:900;margin:4px 0}
+#card .v{font-size:16px;line-height:1.45;margin:8px 0;font-weight:600}
+#card .g{background:rgba(255,200,61,.25);border-radius:14px;padding:10px;font-weight:700;font-size:16px;margin-top:8px}
+.lr{background:var(--card);color:var(--ink);border-radius:14px;padding:11px 13px;margin-bottom:8px;font-size:16px;line-height:1.4}
+.lr.me{border:3px solid var(--gold)}.lr small{display:block;font-size:14px;opacity:.85}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#222;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .3s;z-index:30;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<main id="app"></main>
+<div id="toast"></div>
+<script>
+var tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#0f3d2e");tg.setBackgroundColor("#051a14")}catch(e){}}
+var $=function(i){return document.getElementById(i)},app=$("app"),OWNER=+(new URLSearchParams(location.search).get("o")||0),INFO={host:"Qorbobo",bot:"",me:0,contact:""},i=0,sc=0,name=(tg&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.first_name)||"",QS=[],iv=null,RES=null;
+var BANK={0:[["Siz hozir tirikmisiz?",1],["Bir haftada 7 kun bormi?",1],["Qor qora rangda bo’ladimi?",0],["Baliqlar qor ustida yuradimi?",0],["Qishda issiq kiyim kiyish kerakmi?",1],["Muz issiq bo’ladimi?",0],["Qorbobo qizil kiyim kiyadimi?",1],["Sizning burningiz yuzingizdami?",1]],
+1:[["Yangi yil 31-fevralda keladimi?",0],["Qor odamning yuragi bormi?",0],["Qorbobo bir kechada hamma uyga kirsa, charchaydimi?",1],["Bir yilda 12 oy bormi?",1],["Odam uxlab yotib tush ko’rishi mumkinmi?",1],["Qorbobo chanani ot bilan torttiradimi?",0],["Qor erisa, yana suvga aylanadimi?",1],["Qorbobo yozda ta’tilga chiqadimi?",1]],
+2:[["Yangi yilni nishonlamasangiz ham, yangi yil keladimi?",1],["Bir kilogramm paxta bir kilogramm temirdan yengilmi?",0],["Ko’zingizni yumib, ko’ra olasizmi?",0],["Archa bezatilmagan bo’lsa ham, archa hisoblanadimi?",1],["Qorboboga ishonmasangiz ham, u sizga sovg’a berishi mumkinmi?",1],["Soat 24:00 va 00:00 bir xil vaqtmi?",1],["Ikki karra ikki besh bo’ladimi?",0]],
+3:[["Siz Qorbobo emasligingizga ishonchingiz komilmi?",1],["Agar “Ha” demasangiz, demak “Yo’q” deysizmi?",0],["Endi “Ha” demaysizmi?",1],["“Ha” deyish taqiqlanganini bilasizmi?",1],["“Yo’q” deyish ham taqiqlanganmi?",1],["Siz bu o’yinda yutqazishni xohlaysizmi?",0],["Men sizni chalg’itayotganim yo’qmi?",0]]};
+var PLAN=[[0,5],[1,4],[2,3],[3,3]],TIMES=[12,8,6,4],LV=["😊 Oson","😏 O’rta","🔥 Qiyin","💣 Juda qiyin"];
+var YES=["To’g’ri","Aynan shunday","Albatta","Shubhasiz","Rost"],NOO=["Noto’g’ri","Aslo","Hech qachon","Mutlaqo emas","Xato"];
+var OKC=["Ho-ho-ho! Taqiqlangan so’zsiz topdi! 🎅","Elflar qarsak chalyapti 👏","Qorbobo ko’zoynagini tushirib yubordi 🤩","Bug’ular ham hayratda 🦌"];
+var TRC=["Voy! Taqiqlangan so’z bosilib qoldi 😄 Qorbobo kulib yubordi!","Aynan shu tuzoq edi! 🪤","Tuzoqqa tushding! Qorbobo ham adashgan 🎄"];
+var BAD=["Fikr yaxshi, lekin javob teskari 🙃","Qor ko’zingga kirdimi? ❄️","Bug’u boshini chayqadi 🦌"];
+var LATE=["Vaqt tugadi! Qor ham sendan sekin erimaydi ⏳","Soat chalindi! Elflar kutib charchadi 🧝"];
+var GF=[["🍫 Shokolad yomg’iri (xayoliy)","🧦 Qorbobo to’qigan eng issiq paypoq"],["🥕 Bug’uning sevimli sabzisi","🎩 Qorbobo qalpoqchasi (bir kunga)"],["🧤 Bitta qo’lqop (ikkinchisini qor yutdi)","🍪 Pechenyening iliq hidi"],["🥶 Sovuq burun uchun salfetka","🦌 Bug’ulardan katta quchoq"]];
+function toast(t){var e=$("toast");e.textContent=t;e.className="on";setTimeout(function(){e.className=""},2400)}
+function view(h){app.innerHTML=h;window.scrollTo(0,0)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function api(p,d){d=d||{};d.initData=tg?tg.initData:"";d.owner=OWNER;return fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()})}
+function tier(s){var r=s/15;return r>=.75?0:r>=.5?1:r>=.25?2:3}
+function hash(s){var h=0;for(var k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))%997;return h}
+function lv(n){return n<5?0:n<9?1:n<12?2:3}
+function open(u){if(tg&&u.indexOf("https://t.me/")==0)tg.openTelegramLink(u);else if(tg)tg.openLink(u);else window.open(u)}
+function start(){
+  clearInterval(iv);
+  view("<div class='big'>🎅</div><h1>“Ha” va “Yo’q” demang!</h1><p class='sub' id='s1'></p><div class='rule'>Qoida: savollarga <b>“Ha”</b> va <b>“Yo’q”</b> tugmalarini bosmasdan, boshqa so’z bilan javob ber. Savollar qiyinlashadi, vaqt esa qisqaradi: <b>12 soniyadan 4 soniyagacha</b> ⏱️</div><input id='nm' maxlength='20' placeholder='Isming nima?' autocomplete='off'><button class='btn' id='go'>Boshlash 🎁</button><button class='btn alt sm "+(OWNER?"":"hide")+"' id='ls'>🎅 Qorbobo ro’yxati</button><button class='btn alt sm' id='iv2'>📤 Do’stni taklif qil</button>");
+  $("s1").textContent=INFO.host+"dan sirli yangi yil sovg’asi olishni xohlaysanmi? Unda “Ha” va “Yo’q” demasdan javob ber 😉 Eng ko’p topgan yangi yil kuni sovg’a oladi!";
+  $("nm").value=name;
+  $("go").onclick=function(){name=$("nm").value.trim();if(!name){toast("Avval ismingni yoz 🙂");return}QS=[];PLAN.forEach(function(p){var b=BANK[p[0]].slice().sort(function(){return Math.random()-.5}).slice(0,p[1]);b.forEach(function(x){QS.push({t:p[0],q:x[0],a:x[1]})})});i=0;sc=0;ask()};
+  $("ls").onclick=lst;$("iv2").onclick=invite;
+}
+function ask(){
+  var q=QS[i],L=q.t;
+  view("<div id='top'><span id='qn'></span><span id='lv'></span></div><div id='tb'><div id='tf'></div></div><div id='q'></div><div id='opts'></div><div id='fbx'></div>");
+  $("qn").textContent="Savol "+(i+1)+" / 15  •  ✅ "+sc;$("lv").textContent=LV[L]+" • "+TIMES[L]+" s";$("q").textContent=q.q;
+  var b=[{t:pick(q.a?YES:NOO),k:"ok"},{t:pick(q.a?NOO:YES),k:"bad"}];
+  if(L<2)b.push({t:Math.random()<.5?"Ha":"Yo’q",k:"trap"});else b.push({t:"Ha",k:"trap"},{t:"Yo’q",k:"trap"});
+  b.sort(function(){return Math.random()-.5});
+  b.forEach(function(o){var e=document.createElement("button");e.className="opt";e.textContent=o.t;e.onclick=function(){fin(o.k,e)};$("opts").appendChild(e)});
+  var t0=Date.now(),tot=TIMES[L]*1000;clearInterval(iv);
+  iv=setInterval(function(){var r=1-(Date.now()-t0)/tot;if(r<=0){clearInterval(iv);fin("time")}var f=$("tf");if(f){f.style.width=Math.max(0,r*100)+"%";f.style.background=r>.5?"#34c759":r>.25?"#ffc83d":"#ff5a5f"}},80);
+}
+function fin(k,btn){
+  clearInterval(iv);var bs=$("opts").children,q=QS[i],ok=k=="ok";
+  for(var j=0;j<bs.length;j++)bs[j].onclick=null;
+  if(ok){sc++;btn.classList.add("ok");if(tg)tg.HapticFeedback.notificationOccurred("success")}else{if(btn)btn.classList.add("no");if(tg)tg.HapticFeedback.notificationOccurred("error")}
+  var m=ok?pick(OKC):k=="trap"?pick(TRC):k=="bad"?pick(BAD):pick(LATE);
+  var f=document.createElement("div");f.id="fb";f.textContent="🎅 Qorbobo: "+m+(ok?"":" Aslida javob: "+(q.a?"Ha":"Yo’q")+".");$("fbx").appendChild(f);
+  var n=document.createElement("button");n.className="btn alt";n.textContent=i+1<15?"Keyingi ➡️":"Natijani ko’rish 🎁";n.onclick=function(){i++;i<15?ask():done()};$("fbx").appendChild(n);n.scrollIntoView({block:"nearest"});
+}
+function done(){
+  var r=sc/15,t=tier(sc),e=["🌟","😎","🙂","😄"][t],tt=["Ustoz!","Yaxshi natija","Yomon emas","Qorbobo yordamga keladi"][t],v,g;
+  if(sc==15){e="🏆";tt="Temir iroda! 15/15";v="Hamma savolga to’g’ri javob berding. Sirli sovg’a uchun asosiy da’vogarsan!";g="🎁 Sovg’ani olish uchun Qorbobo bilan bog’lan 👇"}
+  else{v="Eng ko’p topgan yangi yil kuni sirli sovg’a oladi. Sen esa:";g="Qorbobo’dan sovg’a: "+GF[t][hash(name+sc)%2]}
+  view("<div id='card'><div class='e'></div><div class='t'></div><div class='p'></div><div class='v'></div><div class='g'></div><div class='v' id='rk'></div></div>"+(OWNER&&sc==15?"<button class='btn' id='ct'>🎅 Qorbobo’ga yozish</button>":"")+(OWNER?"<button class='btn alt sm' id='ls'>🎅 Qorbobo ro’yxati</button><textarea id='ws' placeholder='Qorbobo’ga tabrik yoki fikringni yoz (ixtiyoriy)'></textarea><button class='btn alt sm' id='wb'>💌 Qorbobo’ga yuborish</button>":"")+"<button class='btn' id='re'>Qayta o’ynash</button>");
+  var c=$("card").children;c[0].textContent=e;c[1].textContent=tt;c[2].textContent=sc+" / 15";c[3].textContent=v;c[4].textContent=g;
+  $("re").onclick=start;if($("ls"))$("ls").onclick=lst;if($("ct"))$("ct").onclick=function(){open(INFO.contact)};
+  if($("wb"))$("wb").onclick=function(){var x=$("ws").value.trim();if(!x){toast("Avval yoz 🙂");return}api("/api/wish",{text:x}).then(function(r){toast(r.ok?"Rahmat! 💌 Yetkazildi":"Yuborilmadi");if(r.ok)$("ws").value=""})};
+  if(OWNER)api("/api/finish",{score:sc}).then(function(r){if(r.rank&&$("rk"))$("rk").textContent="🏅 Qorbobo ro’yxatida "+r.rank+"-o’rin ("+r.n+" ishtirokchidan)"}).catch(function(){});
+}
+function lst(){
+  view("<div class='big'>🎅</div><h1>Qorbobo ro’yxati</h1><div id='lz'></div><button class='link' id='bk'>← Orqaga</button>");$("bk").onclick=start;
+  api("/api/board").then(function(r){var z=$("lz");if(!r.list.length){z.className="sub";z.textContent="Ro’yxat hali bo’sh. Birinchi bo’lib o’yna! 🎄";return}
+    var h=document.createElement("p");h.className="sub";h.textContent="👥 Ishtirokchilar: "+r.n;z.appendChild(h);
+    r.list.forEach(function(x,k){var d=document.createElement("div");d.className="lr"+(x.me?" me":"");d.textContent=(["🥇","🥈","🥉"][k]||(k+1)+".")+" "+x.n+": "+x.s+"/15";var s=document.createElement("small");s.textContent=x.g;d.appendChild(s);z.appendChild(d)})})
+  .catch(function(){toast("Ro’yxat yuklanmadi")});
+}
+function invite(){
+  if(!INFO.bot||!INFO.me){toast("Taklif havolasi hozir mavjud emas");return}
+  var u="https://t.me/"+INFO.bot+"?start=g"+INFO.me,t="🎅 "+(name||"Men")+"dan sirli yangi yil sovg’asi olishni xohlaysanmi? Unda “Ha” va “Yo’q” demasdan 15 ta savolga javob ber! 😉 Eng ko’p topgan yutadi!";
+  open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t));
+}
+(function(){var s=$("snow");for(var k=0;k<14;k++){var f=document.createElement("span");f.className="sn";f.textContent="❄";f.style.cssText="left:"+(Math.random()*100)+"%;font-size:"+(10+Math.random()*14)+"px;animation-duration:"+(7+Math.random()*8)+"s;animation-delay:-"+(Math.random()*10)+"s";s.appendChild(f)}})();
+start();
+api("/api/info").then(function(r){INFO=r;if($("s1"))$("s1").textContent=INFO.host+"dan sirli yangi yil sovg’asi olishni xohlaysanmi? Unda “Ha” va “Yo’q” demasdan javob ber 😉 Eng ko’p topgan yangi yil kuni sovg’a oladi!"}).catch(function(){});
+</script>
+</body>
+</html>
